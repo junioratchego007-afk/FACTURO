@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import { telecharger } from "../../lib/pdf";
 
 const vide = { d: "", q: "1", p: "" };
 const f = (n: number) => n.toLocaleString("fr-FR") + " F";
@@ -23,7 +24,7 @@ export default function Factures() {
     const { data: s } = await supabase.auth.getSession();
     if (!s.session) return setMessage("Connectez-vous d'abord.");
     const c = await supabase.from("clients").select("id, nom").order("nom");
-    const r = await supabase.from("factures").select("*, clients(nom)").order("numero", { ascending: false });
+    const r = await supabase.from("factures").select("*, clients(nom, telephone)").order("numero", { ascending: false });
     if (c.error || r.error) return setMessage((c.error || r.error)!.message);
     setClients(c.data);
     setListe(r.data);
@@ -81,7 +82,7 @@ export default function Factures() {
       {liste.map((x) => (
         <div key={x.id} className="rounded-lg bg-slate-800 p-3">
           <p className="font-semibold">N° {x.numero} : {x.clients?.nom}</p>
-          <p>{f(calcul(x.lignes, x.taux_taxe).total)} ({x.statut})</p>
+          <p>{f(calcul(x.lignes, x.taux_taxe).total)} ({x.statut})</p><button className="mr-6 underline" onClick={() => telecharger(x)}>PDF</button>
           {x.statut === "impayee" && (
             <>
               <button className="mr-6 underline" onClick={() => statut(x.id, "payee")}>Marquer payée</button>
