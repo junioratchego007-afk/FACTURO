@@ -37,7 +37,7 @@ export default function Connexion() {
       <h1 className="text-3xl font-bold text-center">FACTURO</h1>
       {connecte ? (
         <>
-          <p className="text-center">Connecté : {connecte}</p><a className="text-center underline" href="/clients">Mes clients</a>
+          <p className="text-center">Connecté : {connecte}</p><a className="text-center underline" href="/clients">Mes clients</a><a className="text-center underline" href="/clients">Mes clients</a><a className="text-center underline" href="/factures">Mes factures</a>
           <button className={bouton} onClick={sortir}>Se déconnecter</button>
         </>
       ) : (
