@@ -5,9 +5,9 @@ export default function Home() {
       <p className="mt-4 text-slate-300">
         Créez vos devis et factures pro forma depuis votre téléphone.
       </p>
-      <button className="mt-8 rounded-full bg-blue-600 px-8 py-3 font-semibold">
-        Bientôt disponible
-      </button>
+      <a href="/connexion" className="mt-8 rounded-full bg-blue-600 px-8 py-3 font-semibold">
+        Commencer
+      </a>
     </main>
   );
 }
