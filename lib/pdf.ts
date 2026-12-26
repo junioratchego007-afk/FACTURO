@@ -21,7 +21,7 @@ export async function telecharger(x: any) {
   if (e.ifu) ecrire("IFU : " + e.ifu);
   y += 6;
   ecrire("FACTURE PRO FORMA N° " + x.numero, 16);
-  ecrire("Document non normalisé");
+  ecrire("Document non normalisé - Ne vaut pas facture définitive"); ecrire("Ne peut servir de justificatif comptable ou fiscal");
   if (x.statut === "annulee") ecrire("ANNULÉE", 16);
   ecrire("Date : " + x.date_emission.split("-").reverse().join("/"));
   if (x.echeance) ecrire("Échéance : " + x.echeance.split("-").reverse().join("/"));
