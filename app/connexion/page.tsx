@@ -45,7 +45,7 @@ export default function Connexion() {
           <input className={champ} type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
           <input className={champ} type="password" placeholder="Mot de passe (8 caractères min.)" value={mdp} onChange={(e) => setMdp(e.target.value)} />
           <button className={bouton} onClick={connecter}>Se connecter</button>
-          <button className="underline" onClick={inscrire}>Créer un compte</button>
+          <button className="underline" onClick={inscrire}>Créer un compte</button><a className="text-center underline" href="/nouveau-mot-de-passe">Mot de passe oublié ?</a>
         </>
       )}
       <p className="text-center">{message}</p>
